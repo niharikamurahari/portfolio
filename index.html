@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niharika Murahari — PMT, NPD &amp; Commercial Analytics Portfolio</title>
+  <meta name="description" content="Interactive Product Management (PMT), New Product Development (NPD) & Commercial Analytics portfolio of Niharika Murahari (B.Pharm + MBA in Business Analytics)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #0f0f0f;
+      --bg-surface: #181818;
+      --bg-elevated: #222222;
+      --bg-hover: #2c2c2c;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f8fafc;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-teal: #14b8a6;
+      --accent-teal-soft: rgba(20, 184, 166, 0.14);
+      --accent-crimson: #f43f5e;
+      --accent-crimson-soft: rgba(244, 63, 94, 0.14);
+      --chip-bg: #27272a;
+      --chip-active-bg: #f8fafc;
+      --chip-active-text: #0f0f0f;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --header-h: 64px;
+      --sidebar-w: 236px;
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-teal: #0f766e;
+      --accent-teal-soft: rgba(15, 118, 110, 0.1);
+      --accent-crimson: #e11d48;
+      --accent-crimson-soft: rgba(225, 29, 72, 0.08);
+      --chip-bg: #e2e8f0;
+      --chip-active-bg: #0f172a;
+      --chip-active-text: #ffffff;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* TOP NAVIGATION BAR */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      background: var(--bg-app);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 100;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 210px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent-crimson), #be123c);
+      color: #fff;
+      width: 32px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.35);
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .search-wrap {
+      flex: 1;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0 16px;
+      height: 40px;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent-teal);
+    }
+
+    .search-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      padding-left: 10px;
+    }
+
+    .search-clear {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: none;
+      padding: 4px 6px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-pill {
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+    }
+
+    .btn-primary {
+      background: var(--accent-teal);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* SHELL LAYOUT */
+    .app-shell {
+      display: flex;
+      padding-top: var(--header-h);
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-app);
+      border-right: 1px solid var(--border-subtle);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      z-index: 90;
+      transition: width 0.2s ease, transform 0.2s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 76px;
+    }
+
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .sidebar-footer-card,
+    .sidebar.collapsed .sidebar-section-title {
+      display: none;
+    }
+
+    .sidebar.collapsed .nav-item {
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 10px 12px 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+      margin-bottom: 3px;
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .nav-item.active svg {
+      color: var(--accent-teal);
+    }
+
+    .sidebar-footer-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.8rem;
+    }
+
+    .sidebar-footer-card strong {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-footer-card p {
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      margin-bottom: 10px;
+    }
+
+    /* MAIN CONTENT AREA */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 18px 26px 64px;
+      transition: margin-left 0.2s ease;
+      max-width: 100%;
+    }
+
+    .main-content.expanded {
+      margin-left: 76px;
+    }
+
+    /* CHANNEL HEADER BANNER */
+    .channel-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .channel-profile {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .avatar-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-teal), #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: #ffffff;
+      flex-shrink: 0;
+      border: 2px solid var(--accent-teal);
+    }
+
+    .channel-meta h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .verified-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .channel-sub {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      margin-top: 3px;
+    }
+
+    .channel-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .channel-stats span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-elevated);
+      padding: 3px 10px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .channel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* FILTER CHIPS BAR */
+    .chips-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .chips-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: var(--chip-bg);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      background: var(--bg-hover);
+    }
+
+    .chip.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+    }
+
+    /* VIDEO / CASE STUDY GRID */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .case-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .case-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+      border-color: var(--accent-teal);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #111827;
+      overflow: hidden;
+    }
+
+    .thumb-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .duration-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 15, 15, 0.88);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .stage-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 118, 110, 0.92);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .case-body {
+      padding: 15px 16px 17px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .case-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .case-outcome {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .case-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+    }
+
+    .tools-mini {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-tag {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* WATCH PAGE (THEATER CASE STUDY VIEW) */
+    .watch-view {
+      display: none;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .watch-view.active {
+      display: grid;
+    }
+
+    .back-bar {
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .player-stage {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stage-screen {
+      padding: 28px 30px;
+      background: linear-gradient(145deg, #0f172a 0%, #134e4a 100%);
+      color: #f8fafc;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .stage-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #5eead4;
+      margin-bottom: 10px;
+    }
+
+    .stage-screen h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .stage-points {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stage-points li {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .stage-metrics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .metric-pill {
+      background: rgba(15, 23, 42, 0.65);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ccfbf1;
+    }
+
+    /* CHAPTER SCRUBBER BAR */
+    .chapter-controls {
+      background: var(--bg-elevated);
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .chapter-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .chapter-btn:hover {
+      border-color: var(--accent-teal);
+    }
+
+    .chapter-btn.active {
+      background: var(--accent-teal);
+      color: #ffffff;
+      border-color: var(--accent-teal);
+    }
+
+    .chapter-time {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      opacity: 0.82;
+    }
+
+    .chapter-name {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .watch-details {
+      margin-top: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .watch-details h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .watch-desc-box {
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .up-next-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .up-next-panel h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .up-next-item {
+      display: flex;
+      gap: 12px;
+      padding: 9px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      margin-bottom: 8px;
+    }
+
+    .up-next-item:hover {
+      background: var(--bg-elevated);
+    }
+
+    .up-next-thumb {
+      width: 120px;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .up-next-info h4 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.32;
+      margin-bottom: 4px;
+    }
+
+    .up-next-info span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* PRICING LAB VIEW */
+    .panel-view {
+      display: none;
+    }
+
+    .panel-view.active {
+      display: block;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .slider-group {
+      margin-bottom: 18px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .slider-label span:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-teal);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-teal);
+      cursor: pointer;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .kpi-tile {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kpi-tile .kpi-title {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .kpi-tile .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--accent-teal);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .margin-bar-wrap {
+      margin-top: 18px;
+    }
+
+    .margin-bar {
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--bg-elevated);
+      margin-top: 8px;
+    }
+
+    /* ABOUT & CREDENTIALS VIEW */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-cluster {
+      margin-bottom: 14px;
+    }
+
+    .skill-cluster h4 {
+      font-size: 0.84rem;
+      color: var(--accent-teal);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* CONTACT MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-elevated);
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+
+    /* MOBILE BOTTOM NAVIGATION */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      z-index: 120;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .mobile-nav button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .mobile-nav button.active {
+      color: var(--accent-teal);
+    }
+
+    @media (max-width: 960px) {
+      .watch-view.active {
+        grid-template-columns: 1fr;
+      }
+      .chapter-controls {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+      .main-content,
+      .main-content.expanded {
+        margin-left: 0;
+        padding: 14px 14px 80px;
+      }
+      .mobile-nav {
+        display: flex;
+      }
+      .topbar-left {
+        min-width: auto;
+      }
+      .brand-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle Menu" title="Toggle Navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="brand-logo" onclick="switchView('feed', 'all')">
+        <span class="brand-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </span>
+        <span>Niharika<span style="color:var(--accent-teal)">.PMT</span></span>
+        <span class="brand-tag">Portfolio</span>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search Brandstorm, Power BI, Pfizer, Formulation, SPSS..." />
+        <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" id="themeToggle" title="Switch Light / Dark Mode" aria-label="Switch Theme">
+        <svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="btn-pill btn-primary" onclick="openContactModal()">
+        <span>Hire / Contact</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-section-title">Explore Work</div>
+        <button class="nav-item active" data-nav="feed-all" onclick="switchView('feed', 'all')">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          <span class="nav-label">Home Feed</span>
+        </button>
+        <button class="nav-item" data-nav="feed-0-to-1" onclick="switchView('feed', '0-to-1')">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span class="nav-label">0-to-1 Product &amp; Brand</span>
+        </button>
+        <button class="nav-item" data-nav="feed-clinical" onclick="switchView('feed', 'clinical')">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path></svg>
+          <span class="nav-label">Clinical &amp; NPD</span>
+        </button>
+        <button class="nav-item" data-nav="feed-analytics" onclick="switchView('feed', 'analytics')">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span class="nav-label">Analytics &amp; BI</span>
+        </button>
+
+        <div class="sidebar-section-title" style="margin-top:10px;">Interactive Tools</div>
+        <button class="nav-item" data-nav="pricing-lab" onclick="switchView('pricing-lab')">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="14" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="10" y2="18"></line><line x1="14" y1="18" x2="16" y2="18"></line></svg>
+          <span class="nav-label">PMT Pricing Lab</span>
+        </button>
+        <button class="nav-item" data-nav="about" onclick="switchView('about')">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M6 20v-2a6 6 0 0 1 12 0v2"></path></svg>
+          <span class="nav-label">Credentials &amp; Skills</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer-card">
+        <strong>Open to Pan-India Roles</strong>
+        <p>Product Management (PMT), NPD, Brand/Category &amp; Market Insights.</p>
+        <a href="https://www.linkedin.com/in/niharikamurahari251200p" target="_blank" rel="noopener noreferrer" class="btn-pill btn-secondary" style="width:100%; justify-content:center;">
+          LinkedIn Profile ↗
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-content" id="mainContent">
+
+      <!-- CHANNEL HERO -->
+      <section class="channel-hero">
+        <div class="channel-profile">
+          <div class="avatar-ring">NM</div>
+          <div class="channel-meta">
+            <h1>
+              Niharika Murahari
+              <span class="verified-pill">B.Pharm + MBA (Analytics)</span>
+            </h1>
+            <div class="channel-sub">Product Management (PMT) &bull; New Product Development (NPD) &bull; Derma-Cosmetic &amp; Commercial Analytics</div>
+            <div class="channel-stats">
+              <span>MBA CGPA: 7.9/10</span>
+              <span>B.Pharm CGPA: 7.27/10</span>
+              <span>Best Paper Award — ICRIEMSD</span>
+              <span>Kurnool, AP &bull; Open Pan-India</span>
+            </div>
+          </div>
+        </div>
+        <div class="channel-actions">
+          <button class="btn-pill btn-secondary" onclick="switchView('pricing-lab')">Try Pricing Simulator</button>
+          <button class="btn-pill btn-secondary" onclick="switchView('about')">Full Credentials</button>
+          <a href="https://www.linkedin.com/in/niharikamurahari251200p" target="_blank" rel="noopener noreferrer" class="btn-pill btn-primary">Connect on LinkedIn</a>
+        </div>
+      </section>
+
+      <!-- VIEW 1: FEED GRID -->
+      <section id="feedView">
+        <div class="chips-bar" id="chipsBar">
+          <button class="chip active" data-chip="all" onclick="filterByChip('all')">All Case Studies</button>
+          <button class="chip" data-chip="Derma-Cosmetic" onclick="filterByChip('Derma-Cosmetic')">Derma-Cosmetic</button>
+          <button class="chip" data-chip="Pharma PMT" onclick="filterByChip('Pharma PMT')">Pharma PMT</button>
+          <button class="chip" data-chip="Power BI & Tableau" onclick="filterByChip('Power BI & Tableau')">Power BI &amp; Tableau</button>
+          <button class="chip" data-chip="SPSS & Research" onclick="filterByChip('SPSS & Research')">SPSS &amp; Research</button>
+          <button class="chip" data-chip="Publications" onclick="filterByChip('Publications')">Publications</button>
+          <button class="chip" data-chip="Simulations" onclick="filterByChip('Simulations')">Industry Simulations</button>
+        </div>
+
+        <div class="section-header">
+          <h2 id="feedHeading">Featured Product, Clinical &amp; Commercial Case Studies</h2>
+          <span id="caseCount" style="font-size:0.82rem; color:var(--text-muted);">5 case studies</span>
+        </div>
+
+        <div class="cases-grid" id="casesGrid"></div>
+      </section>
+
+      <!-- VIEW 2: WATCH PAGE (INTERACTIVE CASE STUDY THEATER) -->
+      <section class="watch-view" id="watchView">
+        <div>
+          <div class="back-bar">
+            <button class="btn-pill btn-secondary" onclick="closeWatchView()">&larr; Back to All Case Studies</button>
+            <button class="btn-pill btn-secondary" onclick="copyCurrentCase()">Copy Case Summary</button>
+          </div>
+
+          <div class="player-stage">
+            <div class="stage-screen" id="stageScreen">
+              <div>
+                <div class="stage-kicker" id="stageKicker">CHAPTER 01 &bull; PROBLEM &amp; OPPORTUNITY</div>
+                <h3 id="stageHeading">Loading...</h3>
+                <ul class="stage-points" id="stagePoints"></ul>
+              </div>
+              <div class="stage-metrics-strip" id="stageMetrics"></div>
+            </div>
+
+            <div class="chapter-controls" id="chapterControls"></div>
+          </div>
+
+          <div class="watch-details">
+            <h2 id="watchTitle"></h2>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;" id="watchTags"></div>
+            <div class="watch-desc-box">
+              <strong style="color:var(--text-primary); display:block; margin-bottom:4px;">Executive Commercial Summary</strong>
+              <p id="watchSummary"></p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="up-next-panel">
+          <h3>Up Next &mdash; Related Case Studies</h3>
+          <div id="upNextList"></div>
+        </aside>
+      </section>
+
+      <!-- VIEW 3: INTERACTIVE PRICING LAB -->
+      <section class="panel-view" id="pricingLabView">
+        <div class="section-header">
+          <h2>Derma-Cosmetic &amp; OTC Unit Economics Simulator (PMT Pricing Lab)</h2>
+          <button class="btn-pill btn-secondary" onclick="switchView('feed', 'all')">&larr; Back to Feed</button>
+        </div>
+        <div class="lab-grid">
+          <div class="card-box">
+            <h3 style="font-size:1rem; margin-bottom:6px;">Adjust SKU Commercial Levers</h3>
+            <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:18px;">
+              Simulate Indian D2C / Pharma-OTC gross margins and monthly break-even volume for a new serum or scalp treatment SKU.
+            </p>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Maximum Retail Price (MRP)</span><span id="mrpVal">₹599</span></div>
+              <input type="range" id="mrpSlider" min="249" max="1299" step="10" value="599" oninput="recalcPricing()" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Formulation &amp; Packaging COGS</span><span id="cogsVal">₹135</span></div>
+              <input type="range" id="cogsSlider" min="45" max="400" step="5" value="135" oninput="recalcPricing()" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Retailer / Marketplace Margin &amp; GST (%)</span><span id="marginPctVal">34%</span></div>
+              <input type="range" id="channelSlider" min="18" max="50" step="1" value="34" oninput="recalcPricing()" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Monthly Brand &amp; Sample Marketing Budget</span><span id="mktVal">₹75,000</span></div>
+              <input type="range" id="mktSlider" min="20000" max="250000" step="5000" value="75000" oninput="recalcPricing()" />
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h3 style="font-size:1rem; margin-bottom:6px;">Live P&amp;L &amp; Break-Even Output</h3>
+            <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:14px;">
+              Real-time unit economics view used during NPD pricing &amp; refill-pack feasibility reviews.
+            </p>
+
+            <div class="kpi-grid">
+              <div class="kpi-tile">
+                <div class="kpi-title">Net Realization / Unit</div>
+                <div class="kpi-val" id="netRealVal">₹395</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-title">Gross Contribution / Unit</div>
+                <div class="kpi-val" id="contribVal">₹260</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-title">Gross Margin %</div>
+                <div class="kpi-val" id="gmPctVal">65.8%</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-title">Break-Even Units / Month</div>
+                <div class="kpi-val" id="beUnitsVal">289</div>
+              </div>
+            </div>
+
+            <div class="margin-bar-wrap">
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary);">
+                <span>Channel &amp; Tax</span>
+                <span>COGS</span>
+                <span>Net Contribution</span>
+              </div>
+              <div class="margin-bar">
+                <div id="barChannel" style="background:#f43f5e; width:34%;"></div>
+                <div id="barCogs" style="background:#f59e0b; width:22%;"></div>
+                <div id="barProfit" style="background:#14b8a6; width:44%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ABOUT & CREDENTIALS -->
+      <section class="panel-view" id="aboutView">
+        <div class="section-header">
+          <h2>Academic Credentials, Core Competencies &amp; Publications</h2>
+          <button class="btn-pill btn-secondary" onclick="switchView('feed', 'all')">&larr; Back to Feed</button>
+        </div>
+
+        <div class="about-grid">
+          <div class="card-box">
+            <h3 style="font-size:1rem; margin-bottom:14px;">Core Competencies (Zero Fluff)</h3>
+
+            <div class="skill-cluster">
+              <h4>Product Management &amp; Brand Strategy</h4>
+              <div class="pill-cloud">
+                <span class="skill-pill">Product Management (PMT)</span>
+                <span class="skill-pill">New Product Development (NPD)</span>
+                <span class="skill-pill">Molecule-to-Market Commercialization</span>
+                <span class="skill-pill">Go-To-Market (GTM) Strategy</span>
+                <span class="skill-pill">Product Benchmarking</span>
+                <span class="skill-pill">Pricing &amp; Margin Analysis</span>
+                <span class="skill-pill">Category Management</span>
+                <span class="skill-pill">CDSCO Cosmetic vs. Drug Basics</span>
+              </div>
+            </div>
+
+            <div class="skill-cluster">
+              <h4>Business Intelligence &amp; Enterprise Platforms</h4>
+              <div class="pill-cloud">
+                <span class="skill-pill">Power BI</span>
+                <span class="skill-pill">Tableau</span>
+                <span class="skill-pill">SPSS</span>
+                <span class="skill-pill">Alteryx (Process Automation)</span>
+                <span class="skill-pill">MS Excel (Pivot Tables, XLOOKUP, Modeling)</span>
+                <span class="skill-pill">Salesforce CRM</span>
+                <span class="skill-pill">Celonis Business Process Mining</span>
+                <span class="skill-pill">Tally ERP</span>
+              </div>
+            </div>
+
+            <div class="skill-cluster" style="margin-bottom:0;">
+              <h4>Clinical &amp; Consumer Research</h4>
+              <div class="pill-cloud">
+                <span class="skill-pill">Pharmacology &amp; Active Ingredients</span>
+                <span class="skill-pill">Clinical Claim Validation</span>
+                <span class="skill-pill">Quantitative Survey Design</span>
+                <span class="skill-pill">Consumer Insights Modeling</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h3 style="font-size:1rem; margin-bottom:14px;">Education &amp; Honors</h3>
+            <div style="padding-bottom:14px; border-bottom:1px solid var(--border-subtle); margin-bottom:14px;">
+              <strong>Master of Business Administration (MBA) &mdash; Marketing &amp; Business Analytics</strong>
+              <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:2px;">G. Pullaiah College of Engineering and Technology, Kurnool (2024 &ndash; 2026)</div>
+              <div style="font-size:0.82rem; color:var(--accent-teal); font-weight:700; margin-top:3px;">CGPA: 7.9 / 10.0</div>
+            </div>
+
+            <div style="padding-bottom:14px; border-bottom:1px solid var(--border-subtle); margin-bottom:14px;">
+              <strong>Bachelor of Pharmacy (B.Pharmacy)</strong>
+              <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:2px;">Sri Krishnadevaraya University College of Pharmaceutical Sciences, Anantapur (2020 &ndash; 2024)</div>
+              <div style="font-size:0.82rem; color:var(--accent-teal); font-weight:700; margin-top:3px;">CGPA: 7.27 / 10.0</div>
+            </div>
+
+            <div>
+              <strong>Peer-Reviewed Publications &amp; Industry Simulations</strong>
+              <ul style="padding-left:18px; margin-top:8px; font-size:0.84rem; color:var(--text-secondary); display:grid; gap:6px;">
+                <li><strong>Best Paper Award (1st Author) &mdash; ICRIEMSD 2025:</strong> Quantitative brand trust &amp; sentiment modeling across 309 consumers (Cronbach&rsquo;s Alpha = 0.94).</li>
+                <li><strong>Co-Author &mdash; IEEE DEMOcon 2025:</strong> Immersive technology adoption heatmaps across 400+ user profiles.</li>
+                <li><strong>Researcher &mdash; Crest Academy Conference 2025:</strong> Enterprise AI sustainability benchmarking (Google, Tata Motors).</li>
+                <li><strong>Forage, ExcelR &amp; EduSkills Practicums:</strong> Pfizer, BCG, Deloitte, Tata Group, Siemens, Citi, AIG, Salesforce &amp; Alteryx simulations.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-nav">
+    <button class="active" onclick="switchView('feed', 'all')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+      <span>Feed</span>
+    </button>
+    <button onclick="switchView('feed', '0-to-1')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      <span>0-to-1</span>
+    </button>
+    <button onclick="switchView('pricing-lab')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line></svg>
+      <span>Pricing Lab</span>
+    </button>
+    <button onclick="switchView('about')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M6 20v-2a6 6 0 0 1 12 0v2"></path></svg>
+      <span>Credentials</span>
+    </button>
+  </nav>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-backdrop" id="contactModal" onclick="if(event.target===this) closeContactModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:1.12rem; font-weight:800;">Contact Niharika Murahari</h3>
+        <button class="icon-btn" onclick="closeContactModal()">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:6px;">
+        Available for immediate joining in Product Management (PMT), New Product Development (NPD), Brand/Category Management, and Commercial Analytics roles across India.
+      </p>
+
+      <div class="contact-row">
+        <span><strong>Email:</strong> niharikamurahari@gmail.com</span>
+        <button class="btn-pill btn-secondary" style="height:28px; font-size:0.75rem;" onclick="copyText('niharikamurahari@gmail.com', this)">Copy</button>
+      </div>
+      <div class="contact-row">
+        <span><strong>Phone:</strong> +91 9000377389</span>
+        <button class="btn-pill btn-secondary" style="height:28px; font-size:0.75rem;" onclick="copyText('+91 9000377389', this)">Copy</button>
+      </div>
+      <div class="contact-row">
+        <span><strong>Location:</strong> Kurnool, AP (Open Pan-India)</span>
+        <a href="https://www.linkedin.com/in/niharikamurahari251200p" target="_blank" rel="noopener noreferrer" class="btn-pill btn-primary" style="height:28px; font-size:0.75rem;">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CASE_STUDIES = [
+      {
+        id: "brandstorm-2027",
+        title: "0-to-1 Derma-Cosmetic Skincare Innovation — L’Oréal Brandstorm 2027",
+        timeline: "2026 – Present",
+        duration: "03:45",
+        bucket: "0-to-1",
+        badge: "0-to-1 Product & Brand",
+        chips: ["Derma-Cosmetic", "Pharma PMT"],
+        outcome: "Designed an AI-enabled dermatological skincare concept with mini active shots, QR skin analysis, and sustainable refill unit economics.",
+        tools: ["NPD Strategy", "CDSCO Guidelines", "Excel Modeling", "GTM"],
+        summary: "Built a complete 0-to-1 derma-cosmetic brand architecture tailored to Indian climate stress and skin-barrier repair—combining concentrated mini active shots, QR-triggered skin assessment with trial packs, and large sustainable refill bottles.",
+        thumbSvg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#115e59"/></linearGradient></defs>
+          <rect width="640" height="360" fill="url(#g1)"/>
+          <circle cx="510" cy="95" r="110" fill="#14b8a6" fill-opacity="0.16"/>
+          <rect x="44" y="54" width="240" height="252" rx="18" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)"/>
+          <text x="66" y="96" fill="#5eead4" font-family="monospace" font-size="14" font-weight="bold">DERMA-COSMETIC NPD</text>
+          <text x="66" y="136" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="bold">Mini Active Shots</text>
+          <text x="66" y="168" fill="#cbd5e1" font-family="sans-serif" font-size="16">+ QR Skin Analysis</text>
+          <text x="66" y="198" fill="#cbd5e1" font-family="sans-serif" font-size="16">+ Eco Refill Pack</text>
+          <rect x="66" y="232" width="175" height="42" rx="10" fill="#14b8a6"/>
+          <text x="86" y="258" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="bold">CDSCO Compliant</text>
+          <g transform="translate(325, 84)">
+            <rect width="265" height="60" rx="12" fill="rgba(15,23,42,0.75)" stroke="#14b8a6"/>
+            <text x="18" y="26" fill="#94a3b8" font-size="12" font-family="sans-serif">STEP 1 &bull; TRIAL HOOK</text>
+            <text x="18" y="46" fill="#ffffff" font-size="15" font-weight="bold" font-family="sans-serif">Low-Risk Mini Dose Pack</text>
+          </g>
+          <g transform="translate(325, 160)">
+            <rect width="265" height="60" rx="12" fill="rgba(15,23,42,0.75)" stroke="#5eead4"/>
+            <text x="18" y="26" fill="#94a3b8" font-size="12" font-family="sans-serif">STEP 2 &bull; PERSONALIZATION</text>
+            <text x="18" y="46" fill="#ffffff" font-size="15" font-weight="bold" font-family="sans-serif">QR Diagnostic &amp; Regimen</text>
+          </g>
+          <g transform="translate(325, 236)">
+            <rect width="265" height="60" rx="12" fill="rgba(15,23,42,0.75)" stroke="#f43f5e"/>
+            <text x="18" y="26" fill="#94a3b8" font-size="12" font-family="sans-serif">STEP 3 &bull; RETENTION LTV</text>
+            <text x="18" y="46" fill="#ffffff" font-size="15" font-weight="bold" font-family="sans-serif">High-Margin Refill Bottle</text>
+          </g>
+        </svg>`,
+        chapters: [
+          {
+            time: "00:00",
+            name: "Problem & Insight",
+            kicker: "CHAPTER 01 • INDIAN CONSUMER PAIN POINTS",
+            heading: "High trial hesitation & single-use plastic waste in active skincare",
+            points: [
+              "Indian derma-cosmetic buyers hesitate to spend ₹700+ upfront on full-size active serums without knowing skin compatibility.",
+              "Humid climate conditions and barrier sensitivity require targeted, fresh-potency active concentrations.",
+              "Conventional skincare packaging generates heavy plastic waste while offering weak repeat-purchase lock-in."
+            ],
+            metrics: ["Target: Gen-Z & Millennial Urban India", "Focus: Skin Barrier & Active Safety", "Channel: D2C + Derm-Recommended Retail"]
+          },
+          {
+            time: "01:00",
+            name: "Clinical & Regulatory",
+            kicker: "CHAPTER 02 • FORMULATION & CDSCO ALIGNMENT",
+            heading: "Translating pharmacology into safe, compliant cosmetic positioning",
+            points: [
+              "Structured active ingredient concentration ranges to stay strictly within CDSCO cosmetic claim boundaries (avoiding drug-classification delays).",
+              "Designed single-dose mini active shots to preserve stability of oxidation-prone ingredients.",
+              "Built transparent ingredient-efficacy communication inspired by clinical dermatology brands."
+            ],
+            metrics: ["Regulatory: CDSCO Cosmetic Rules", "Format: Concentrated Mini Shots", "Safety: Dermatologist-Tested Protocol"]
+          },
+          {
+            time: "02:00",
+            name: "Commercial Model",
+            kicker: "CHAPTER 03 • PRICING TIERS & REFILL ECONOMICS",
+            heading: "Low-friction trial pack feeding a high-margin refill loop",
+            points: [
+              "Priced discovery mini-kits at an accessible entry tier to lower customer acquisition resistance.",
+              "Embedded QR-code skin zone assessment on the pack to recommend the exact full-size refill SKU.",
+              "Modeled refill bottle unit economics in Excel to improve gross margin on repeat orders while reducing packaging COGS."
+            ],
+            metrics: ["Entry Hook: Trial Mini Kit", "Retention Engine: QR Regimen Match", "Margin Lever: Refill Packaging Savings"]
+          },
+          {
+            time: "03:00",
+            name: "GTM & Jury KPIs",
+            kicker: "CHAPTER 04 • GO-TO-MARKET SCORECARD",
+            heading: "Full-funnel launch roadmap and commercial KPI dashboard",
+            points: [
+              "Defined launch KPIs across Trial-to-Refill Conversion Rate, Repeat Order Velocity, and Contribution Margin per SKU.",
+              "Benchmarked competitive positioning against Indian clinical skincare leaders across pricing, active %, and pack formats.",
+              "Structured jury pitch narrative linking consumer insight, formulation science, and commercial scalability."
+            ],
+            metrics: ["Competition: L’Oréal Brandstorm 2027", "Primary KPI: Trial-to-Refill %", "Role: Product & Commercial Lead"]
+          }
+        ]
+      },
+      {
+        id: "haircare-benchmarking",
+        title: "Haircare Formulation Benchmarking & Consumer Recommendation Study",
+        timeline: "2024 • B.Pharmacy",
+        duration: "03:10",
+        bucket: "clinical",
+        badge: "Clinical & NPD Research",
+        chips: ["Derma-Cosmetic", "Pharma PMT"],
+        outcome: "Benchmarked Chemical, Herbal, and Ayurvedic formulations on pH balance, efficacy, and tolerance to guide natural-active positioning.",
+        tools: ["Formulation Lab", "pH & Tolerance", "MS Excel", "Product Positioning"],
+        summary: "Conducted a multi-variable comparative evaluation across Chemical, Herbal, and Ayurvedic haircare formulations during B.Pharmacy research, translating experimental lab compatibility metrics into a commercial product recommendation framework.",
+        thumbSvg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0f766e"/></linearGradient></defs>
+          <rect width="640" height="360" fill="url(#g2)"/>
+          <text x="48" y="64" fill="#5eead4" font-family="monospace" font-size="14" font-weight="bold">B.PHARMACY FORMULATION BENCHMARK</text>
+          <text x="48" y="102" fill="#ffffff" font-family="sans-serif" font-size="25" font-weight="bold">Chemical vs. Herbal vs. Ayurvedic</text>
+          <g transform="translate(48, 134)">
+            <rect width="165" height="175" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
+            <text x="18" y="34" fill="#fda4af" font-size="14" font-weight="bold" font-family="sans-serif">CHEMICAL</text>
+            <text x="18" y="68" fill="#e2e8f0" font-size="13" font-family="sans-serif">Fast cleansing action</text>
+            <text x="18" y="96" fill="#94a3b8" font-size="13" font-family="sans-serif">Higher scalp dryness</text>
+            <text x="18" y="148" fill="#fda4af" font-size="13" font-weight="bold" font-family="monospace">pH Variance: High</text>
+          </g>
+          <g transform="translate(236, 134)">
+            <rect width="165" height="175" rx="14" fill="rgba(20,184,166,0.22)" stroke="#14b8a6" stroke-width="2"/>
+            <text x="18" y="34" fill="#5eead4" font-size="14" font-weight="bold" font-family="sans-serif">HERBAL</text>
+            <text x="18" y="68" fill="#ffffff" font-size="13" font-family="sans-serif">Optimal pH balance</text>
+            <text x="18" y="96" fill="#ccfbf1" font-size="13" font-family="sans-serif">High dermal tolerance</text>
+            <text x="18" y="148" fill="#5eead4" font-size="13" font-weight="bold" font-family="monospace">Best Daily Fit</text>
+          </g>
+          <g transform="translate(424, 134)">
+            <rect width="165" height="175" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
+            <text x="18" y="34" fill="#fde68a" font-size="14" font-weight="bold" font-family="sans-serif">AYURVEDIC</text>
+            <text x="18" y="68" fill="#e2e8f0" font-size="13" font-family="sans-serif">Strong root nourishment</text>
+            <text x="18" y="96" fill="#94a3b8" font-size="13" font-family="sans-serif">Sensory texture gap</text>
+            <text x="18" y="148" fill="#fde68a" font-size="13" font-weight="bold" font-family="monospace">Therapeutic Niche</text>
+          </g>
+        </svg>`,
+        chapters: [
+          {
+            time: "00:00",
+            name: "Study Objective",
+            kicker: "CHAPTER 01 • MULTI-CATEGORY FORMULATION AUDIT",
+            heading: "Evaluating consumer trade-offs across Chemical, Herbal, and Ayurvedic SKUs",
+            points: [
+              "Consumers increasingly demand sulfate-free and natural haircare, yet many natural products underperform on cleansing efficacy or sensory feel.",
+              "Designed a structured head-to-head benchmark comparing representative formulations across three distinct market segments.",
+              "Focused on parameters that directly drive repeat consumer satisfaction and dermatological safety."
+            ],
+            metrics: ["Categories Tested: 3", "Focus: Hair & Scalp Compatibility", "Role: Lead Pharmacy Analyst"]
+          },
+          {
+            time: "01:00",
+            name: "Lab Testing Matrix",
+            kicker: "CHAPTER 02 • QUALITY & COMPATIBILITY METRICS",
+            heading: "Quantitative evaluation of pH balance, efficacy, and ingredient tolerance",
+            points: [
+              "Measured formulation pH levels against healthy scalp physiological pH (4.5–5.5) to assess barrier disruption risk.",
+              "Evaluated surfactant mildness, conditioning efficacy, and ingredient irritation potential across test batches.",
+              "Logged experimental test streams systematically in MS Excel for cross-formulation scoring."
+            ],
+            metrics: ["Core Metric 1: Scalp pH Alignment", "Core Metric 2: Ingredient Tolerance", "Core Metric 3: Cleansing Efficacy"]
+          },
+          {
+            time: "02:00",
+            name: "Data Synthesis",
+            kicker: "CHAPTER 03 • ISOLATING WINNING PROFILES",
+            heading: "Mathematically identifying formulations with optimal biological compatibility",
+            points: [
+              "Herbal-hybrid formulations demonstrated the strongest equilibrium between mild scalp pH maintenance and consistent functional efficacy.",
+              "Pure synthetic benchmarks delivered immediate foam/cleansing but showed higher cumulative dryness profiles.",
+              "Traditional Ayurvedic preparations offered strong scalp-soothing tolerance but required modern sensory stabilization."
+            ],
+            metrics: ["Winner: Standardized Herbal-Active", "Key Advantage: Barrier Safety + Efficacy", "Method: Multi-Variable Scoring"]
+          },
+          {
+            time: "03:00",
+            name: "Commercial Strategy",
+            kicker: "CHAPTER 04 • NPD & BRAND POSITIONING",
+            heading: "Translating lab evidence into a commercial consumer recommendation framework",
+            points: [
+              "Built a consumer-facing product selection matrix matching scalp sensitivity profiles to the optimal formulation tier.",
+              "Provided NPD recommendations for clean-label positioning backed by measurable pH and tolerance claims.",
+              "Demonstrated how clinical pharmacy evidence directly strengthens brand trust and reduces product returns."
+            ],
+            metrics: ["Deliverable: NPD Positioning Matrix", "Commercial Value: Claim Substantiation", "Domain: Haircare & Derma-OTC"]
+          }
+        ]
+      },
+      {
+        id: "icriemsd-brand-trust",
+        title: "Consumer Behavior & Brand Trust Analytics — Best Paper Award (ICRIEMSD 2025)",
+        timeline: "2025 • 1st Author",
+        duration: "04:05",
+        bucket: "analytics",
+        badge: "Best Paper Award",
+        chips: ["Power BI & Tableau", "SPSS & Research", "Publications"],
+        outcome: "Modeled brand trust drivers across 309 consumers (Cronbach’s Alpha = 0.94) using SPSS regression, VADER sentiment, Power BI & Tableau.",
+        tools: ["SPSS Regression", "Power BI", "Tableau", "VADER Sentiment"],
+        summary: "1st Author & Best Paper Award recipient at ICRIEMSD 2025. Engineered a 309-respondent quantitative study validated in SPSS (Cronbach’s Alpha = 0.94) and paired it with VADER sentiment analysis inside live Power BI and Tableau dashboards.",
+        thumbSvg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#881337"/></linearGradient></defs>
+          <rect width="640" height="360" fill="url(#g3)"/>
+          <rect x="44" y="44" width="190" height="30" rx="8" fill="#f43f5e"/>
+          <text x="58" y="64" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">BEST PAPER AWARD 2025</text>
+          <text x="44" y="112" fill="#ffffff" font-family="sans-serif" font-size="25" font-weight="bold">Brand Trust &amp; Sentiment BI</text>
+          <text x="44" y="142" fill="#cbd5e1" font-family="sans-serif" font-size="15">N = 309 Consumers &bull; Cronbach’s Alpha = 0.94</text>
+          <g transform="translate(44, 175)">
+            <rect width="552" height="135" rx="14" fill="rgba(15,23,42,0.75)" stroke="rgba(255,255,255,0.16)"/>
+            <rect x="28" y="75" width="44" height="40" rx="6" fill="#14b8a6"/>
+            <rect x="92" y="52" width="44" height="63" rx="6" fill="#14b8a6"/>
+            <rect x="156" y="34" width="44" height="81" rx="6" fill="#5eead4"/>
+            <rect x="220" y="22" width="44" height="93" rx="6" fill="#f43f5e"/>
+            <text x="305" y="48" fill="#5eead4" font-family="monospace" font-size="14" font-weight="bold">SPSS + VADER + POWER BI</text>
+            <text x="305" y="76" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="bold">Regression + Sentiment Pipeline</text>
+            <text x="305" y="102" fill="#cbd5e1" font-family="sans-serif" font-size="13">Real-time brand perception tracking</text>
+          </g>
+        </svg>`,
+        chapters: [
+          {
+            time: "00:00",
+            name: "Research Design",
+            kicker: "CHAPTER 01 • QUANTITATIVE SURVEY FRAMEWORK",
+            heading: "Structuring a statistically reliable 309-consumer brand perception study",
+            points: [
+              "Designed a multi-construct questionnaire measuring marketing communication clarity, sustainability credibility, and consumer purchase trust.",
+              "Collected and cleaned primary responses across 309 consumers to ensure demographic and behavioral representation.",
+              "Verified internal scale consistency in SPSS, achieving a high reliability score of Cronbach’s Alpha = 0.94."
+            ],
+            metrics: ["Sample Size: 309 Respondents", "Scale Reliability: Alpha = 0.94", "Conference: ICRIEMSD 2025"]
+          },
+          {
+            time: "01:00",
+            name: "SPSS Modeling",
+            kicker: "CHAPTER 02 • MULTI-VARIABLE REGRESSION",
+            heading: "Isolating which brand claims actually move consumer trust",
+            points: [
+              "Executed multi-variable regression analysis in SPSS to quantify the statistical weight of transparent product claims vs. generic advertising.",
+              "Identified key perception drivers that reduce consumer skepticism in competitive retail categories.",
+              "Eliminated noisy variables to focus brand messaging on high-converting trust triggers."
+            ],
+            metrics: ["Tool: IBM SPSS", "Method: Multi-Variable Regression", "Role: 1st Author"]
+          },
+          {
+            time: "02:00",
+            name: "Sentiment & BI",
+            kicker: "CHAPTER 03 • VADER SENTIMENT & DASHBOARDS",
+            heading: "Deploying real-time brand trust dashboards in Power BI & Tableau",
+            points: [
+              "Applied VADER sentiment scoring to open-ended consumer feedback to classify positive, neutral, and friction themes.",
+              "Built interactive executive dashboards in Power BI and Tableau allowing brand managers to slice sentiment by segment.",
+              "Connected statistical survey findings with live voice-of-customer sentiment indicators."
+            ],
+            metrics: ["NLP Layer: VADER Sentiment", "BI Stack: Power BI & Tableau", "Output: Interactive Brand Scorecard"]
+          },
+          {
+            time: "03:00",
+            name: "Award & Impact",
+            kicker: "CHAPTER 04 • NATIONAL RECOGNITION",
+            heading: "Awarded Best Paper for actionable brand communication strategy",
+            points: [
+              "Won the Best Paper Award at the 6th International Conference (ICRIEMSD 2025) hosted at O.P. Jindal University.",
+              "Delivered a practical framework brand teams can apply immediately to audit marketing claims and improve consumer retention.",
+              "Directly transferable to derma-cosmetic and OTC healthcare brand trust tracking."
+            ],
+            metrics: ["Honor: Best Paper Award", "Paper ID: 65", "Application: Brand & Category Insights"]
+          }
+        ]
+      },
+      {
+        id: "pfizer-bcg-commercial",
+        title: "Molecule-to-Market Commercialization & Market Penetration Strategy",
+        timeline: "2025 – 2026 • Simulations",
+        duration: "02:55",
+        bucket: "0-to-1",
+        badge: "Pharma Commercialization",
+        chips: ["Pharma PMT", "Simulations"],
+        outcome: "Executed Pfizer drug commercialization and BCG market penetration practicums covering target segmentation, pricing, and GTM launch.",
+        tools: ["Molecule-to-Market", "BCG Strategy", "Excel Pricing", "GTM Roadmap"],
+        summary: "Completed commercial strategy practicums with Pfizer (Molecule-to-Market Drug Commercialization) and BCG (Market Penetration Modeling), alongside Deloitte, Tata Group, Siemens, Citi, AIG, Salesforce (ExcelR), and Alteryx (EduSkills).",
+        thumbSvg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#042f2e"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>
+          <rect width="640" height="360" fill="url(#g4)"/>
+          <text x="48" y="64" fill="#5eead4" font-family="monospace" font-size="14" font-weight="bold">PFIZER &amp; BCG COMMERCIAL SIMULATIONS</text>
+          <text x="48" y="102" fill="#ffffff" font-family="sans-serif" font-size="25" font-weight="bold">Molecule-to-Market Launch Playbook</text>
+          <g transform="translate(48, 136)">
+            <rect width="260" height="170" rx="14" fill="rgba(255,255,255,0.07)" stroke="#14b8a6"/>
+            <text x="20" y="34" fill="#5eead4" font-size="15" font-weight="bold" font-family="sans-serif">PFIZER PRACTICUM</text>
+            <text x="20" y="66" fill="#ffffff" font-size="14" font-family="sans-serif">&bull; Therapeutic positioning</text>
+            <text x="20" y="94" fill="#ffffff" font-size="14" font-family="sans-serif">&bull; HCP &amp; patient segmentation</text>
+            <text x="20" y="122" fill="#ffffff" font-size="14" font-family="sans-serif">&bull; Launch sequencing &amp; pricing</text>
+          </g>
+          <g transform="translate(332, 136)">
+            <rect width="260" height="170" rx="14" fill="rgba(255,255,255,0.07)" stroke="#38bdf8"/>
+            <text x="20" y="34" fill="#7dd3fc" font-size="15" font-weight="bold" font-family="sans-serif">BCG + ENTERPRISE SUITE</text>
+            <text x="20" y="66" fill="#ffffff" font-size="14" font-family="sans-serif">&bull; Market penetration sizing</text>
+            <text x="20" y="94" fill="#ffffff" font-size="14" font-family="sans-serif">&bull; Alteryx workflow automation</text>
+            <text x="20" y="122" fill="#ffffff" font-size="14" font-family="sans-serif">&bull; Salesforce CRM tracking</text>
+          </g>
+        </svg>`,
+        chapters: [
+          {
+            time: "00:00",
+            name: "Pfizer Launch Plan",
+            kicker: "CHAPTER 01 • MOLECULE-TO-MARKET STRATEGY",
+            heading: "Structuring pre-launch positioning and stakeholder adoption in pharma",
+            points: [
+              "Mapped clinical differentiation points into clear value propositions for healthcare practitioners and patients.",
+              "Structured launch phasing across awareness, clinical trial evidence communication, and commercial uptake.",
+              "Aligned pricing and access considerations with competitive therapeutic benchmarks."
+            ],
+            metrics: ["Practicum: Pfizer Commercial", "Focus: Drug Commercialization", "Domain: Life Sciences PMT"]
+          },
+          {
+            time: "01:00",
+            name: "BCG Penetration",
+            kicker: "CHAPTER 02 • MARKET ENTRY & GROWTH MODELING",
+            heading: "Evaluating addressable market size and competitive entry levers",
+            points: [
+              "Completed BCG Strategy Consulting & Market Penetration simulation modeling customer acquisition pathways.",
+              "Assessed competitive whitespace and margin sensitivity under multiple market-share scenarios.",
+              "Translated analytical scenarios into executive decision memos."
+            ],
+            metrics: ["Practicum: BCG Strategy", "Method: Scenario Modeling", "Output: Market Entry Roadmap"]
+          },
+          {
+            time: "02:00",
+            name: "BI & Automation",
+            kicker: "CHAPTER 03 • ALTERYX, SALESFORCE & DELOITTE",
+            heading: "Automating commercial workflows and CRM visibility",
+            points: [
+              "Built automated data cleaning, parsing, and BI integration workflows in Alteryx (EduSkills Virtual Simulation).",
+              "Configured CRM workflows, custom fields, and user tracking metrics in Salesforce Business Analyst Simulation (ExcelR).",
+              "Completed Tata Group (Data Visualisation & GenAI) and Deloitte (Data Profiling) analytics practicums."
+            ],
+            metrics: ["Automation: Alteryx Core", "CRM: Salesforce Admin/BA", "BI: Tata & Deloitte Simulations"]
+          },
+          {
+            time: "02:55",
+            name: "Commercial Risk",
+            kicker: "CHAPTER 04 • CROSS-INDUSTRY COMMERCIAL RIGOR",
+            heading: "Project governance and risk modeling across global case studies",
+            points: [
+              "Completed Siemens (Commercial Project Management), Citi (Corporate Transaction Risk), and AIG (Underwriting Data) simulations.",
+              "Strengthened cross-functional budgeting, milestone tracking, and risk-adjusted commercial forecasting.",
+              "Combined domain pharmacy knowledge with enterprise commercial discipline."
+            ],
+            metrics: ["Simulations: 7 Forage + 2 Tech", "Strength: Cross-Functional Execution", "Readiness: Day-1 PMT / Analyst"]
+          }
+        ]
+      },
+      {
+        id: "iot-adoption-ieee",
+        title: "Pre- vs. Post-IoT Service Adoption & Tech Modeling (MBA & IEEE DEMOcon)",
+        timeline: "2025 – 2026 • Analytics",
+        duration: "03:20",
+        bucket: "analytics",
+        badge: "Operational & User BI",
+        chips: ["Power BI & Tableau", "SPSS & Research", "Publications"],
+        outcome: "Evaluated APSRTC digital ticketing/GPS adoption in SPSS & Excel alongside 400+ user adoption heatmaps in Power BI (IEEE DEMOcon 2025).",
+        tools: ["SPSS", "MS Excel", "Power BI", "Python Correlations"],
+        summary: "Combined a real-world pre- vs. post-IoT public transit adoption study (APSRTC live GPS & digital ticketing) with co-authored IEEE DEMOcon 2025 research modeling 400+ user adoption profiles and Crest Academy sustainability benchmarking.",
+        thumbSvg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
+          <rect width="640" height="360" fill="url(#g5)"/>
+          <text x="48" y="64" fill="#93c5fd" font-family="monospace" font-size="14" font-weight="bold">MBA CAPSTONE &amp; IEEE DEMOCON 2025</text>
+          <text x="48" y="102" fill="#ffffff" font-family="sans-serif" font-size="25" font-weight="bold">Pre- vs. Post-IoT Adoption Analytics</text>
+          <g transform="translate(48, 138)">
+            <rect width="544" height="168" rx="14" fill="rgba(15,23,42,0.75)" stroke="rgba(147,197,253,0.35)"/>
+            <polyline fill="none" stroke="#14b8a6" stroke-width="4" points="32,126 130,104 230,86 330,48 430,36 510,24"/>
+            <circle cx="32" cy="126" r="6" fill="#14b8a6"/>
+            <circle cx="230" cy="86" r="6" fill="#14b8a6"/>
+            <circle cx="330" cy="48" r="6" fill="#5eead4"/>
+            <circle cx="510" cy="24" r="7" fill="#f43f5e"/>
+            <text x="32" y="152" fill="#cbd5e1" font-size="13" font-family="sans-serif">APSRTC Live GPS &amp; Digital Ticketing Impact + 400+ User Heatmaps</text>
+          </g>
+        </svg>`,
+        chapters: [
+          {
+            time: "00:00",
+            name: "Before vs. After",
+            kicker: "CHAPTER 01 • APSRTC IOT ROLLOUT STUDY",
+            heading: "Measuring commuter convenience and digital adoption after GPS & e-ticketing",
+            points: [
+              "Engineered a comparative before-vs.-after evaluation framework assessing commuter satisfaction across APSRTC services.",
+              "Captured shifts in wait-time predictability, digital payment comfort, and repeat usage.",
+              "Structured raw field survey records into clean analytical datasets."
+            ],
+            metrics: ["Network: APSRTC Transit", "Design: Pre- vs. Post-Intervention", "Role: Lead Data Analyst"]
+          },
+          {
+            time: "01:00",
+            name: "Statistical Proof",
+            kicker: "CHAPTER 02 • SPSS & EXCEL VALIDATION",
+            heading: "Isolating the core drivers of user retention and service trust",
+            points: [
+              "Executed paired comparative tests and statistical validation in SPSS and MS Excel.",
+              "Pinpointed live vehicle tracking accuracy and ticketing speed as primary drivers of commuter retention.",
+              "Translated statistical outputs into actionable scheduling and user-engagement recommendations."
+            ],
+            metrics: ["Tools: SPSS & MS Excel", "Focus: Retention & Friction Drivers", "Output: Operational Recommendations"]
+          },
+          {
+            time: "02:00",
+            name: "IEEE DEMOcon 2025",
+            kicker: "CHAPTER 03 • 400+ USER ADOPTION HEATMAPS",
+            heading: "Co-authored immersive tech adoption study using Python, Excel & Power BI",
+            points: [
+              "Evaluated a database of 400+ user profiles tracking digital and immersive technology integration.",
+              "Generated Pearson correlation matrices in Python and Excel to uncover behavioral adoption clusters.",
+              "Built automated performance tracking heatmaps in Power BI for visual executive review."
+            ],
+            metrics: ["Publication: IEEE DEMOcon 2025", "Dataset: 400+ User Profiles", "Visuals: Power BI Heatmaps"]
+          },
+          {
+            time: "03:20",
+            name: "Sustainability Case",
+            kicker: "CHAPTER 04 • CREST ACADEMY CONFERENCE 2025",
+            heading: "Benchmarking AI infrastructure and energy-cost optimization models",
+            points: [
+              "Conducted competitive intelligence benchmarking on AI infrastructure across global enterprises (Google, Tata Motors).",
+              "Mapped predictive analytics adoption to measurable energy and operational cost reductions.",
+              "Demonstrated strong ability to synthesize complex multi-industry data into clear strategic models."
+            ],
+            metrics: ["Conference: Crest Academy 2025", "Benchmarks: Google & Tata Motors", "Skill: Competitive Intelligence"]
+          }
+        ]
+      }
+    ];
+
+    let activeChip = "all";
+    let activeBucket = "all";
+    let currentCase = null;
+    let currentChapterIdx = 0;
+
+    function renderFeed() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      document.getElementById("searchClear").style.display = query ? "inline-block" : "none";
+
+      const filtered = CASE_STUDIES.filter(c => {
+        const matchesBucket = activeBucket === "all" || c.bucket === activeBucket;
+        const matchesChip = activeChip === "all" || c.chips.includes(activeChip);
+        const haystack = [c.title, c.badge, c.outcome, c.summary, ...c.tools, ...c.chips].join(" ").toLowerCase();
+        const matchesQuery = !query || haystack.includes(query);
+        return matchesBucket && matchesChip && matchesQuery;
+      });
+
+      const grid = document.getElementById("casesGrid");
+      document.getElementById("caseCount").textContent = `${filtered.length} case ${filtered.length === 1 ? "study" : "studies"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card-box" style="grid-column:1/-1; text-align:center; padding:36px;">
+          <h3 style="margin-bottom:6px;">No matching case studies found</h3>
+          <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:14px;">Try searching for Brandstorm, Power BI, SPSS, Formulation, or Pfizer.</p>
+          <button class="btn-pill btn-primary" onclick="clearSearch()">Reset Filters</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => `
+        <article class="case-card" onclick="openCase('${c.id}')">
+          <div class="thumb-wrap">
+            ${c.thumbSvg}
+            <span class="stage-badge">${c.badge}</span>
+            <span class="duration-badge">${c.duration}</span>
+          </div>
+          <div class="case-body">
+            <div>
+              <h3 class="case-title">${c.title}</h3>
+              <p class="case-outcome">${c.outcome}</p>
+            </div>
+            <div class="case-meta-row">
+              <div class="tools-mini">
+                ${c.tools.slice(0, 3).map(t => `<span class="tool-tag">${t}</span>`).join("")}
+              </div>
+              <span>${c.timeline}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openCase(id) {
+      const found = CASE_STUDIES.find(c => c.id === id);
+      if (!found) return;
+      currentCase = found;
+      currentChapterIdx = 0;
+
+      document.getElementById("feedView").style.display = "none";
+      document.getElementById("pricingLabView").classList.remove("active");
+      document.getElementById("aboutView").classList.remove("active");
+      document.getElementById("watchView").classList.add("active");
+
+      document.getElementById("watchTitle").textContent = found.title;
+      document.getElementById("watchSummary").textContent = found.summary;
+      document.getElementById("watchTags").innerHTML = [
+        `<span class="verified-pill">${found.badge}</span>`,
+        ...found.tools.map(t => `<span class="tool-tag">${t}</span>`)
+      ].join("");
+
+      renderChapter(0);
+      renderUpNext(id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderChapter(idx) {
+      if (!currentCase) return;
+      currentChapterIdx = idx;
+      const ch = currentCase.chapters[idx];
+
+      document.getElementById("stageKicker").textContent = ch.kicker;
+      document.getElementById("stageHeading").textContent = ch.heading;
+      document.getElementById("stagePoints").innerHTML = ch.points.map(p => `<li>${p}</li>`).join("");
+      document.getElementById("stageMetrics").innerHTML = ch.metrics.map(m => `<span class="metric-pill">${m}</span>`).join("");
+
+      document.getElementById("chapterControls").innerHTML = currentCase.chapters.map((item, i) => `
+        <button class="chapter-btn ${i === idx ? "active" : ""}" onclick="renderChapter(${i})">
+          <span class="chapter-time">${item.time} &bull; Part ${i + 1}</span>
+          <span class="chapter-name">${item.name}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderUpNext(currentId) {
+      const others = CASE_STUDIES.filter(c => c.id !== currentId);
+      document.getElementById("upNextList").innerHTML = others.map(c => `
+        <div class="up-next-item" onclick="openCase('${c.id}')">
+          <div class="up-next-thumb">${c.thumbSvg}</div>
+          <div class="up-next-info">
+            <h4>${c.title}</h4>
+            <span>${c.badge} &bull; ${c.duration}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function closeWatchView() {
+      document.getElementById("watchView").classList.remove("active");
+      document.getElementById("feedView").style.display = "block";
+    }
+
+    function switchView(viewName, bucket = "all") {
+      closeWatchView();
+      document.getElementById("feedView").style.display = "none";
+      document.getElementById("pricingLabView").classList.remove("active");
+      document.getElementById("aboutView").classList.remove("active");
+
+      document.querySelectorAll(".nav-item").forEach(btn => btn.classList.remove("active"));
+
+      if (viewName === "feed") {
+        activeBucket = bucket;
+        document.getElementById("feedView").style.display = "block";
+        const navKey = bucket === "all" ? "feed-all" : `feed-${bucket}`;
+        const activeBtn = document.querySelector(`[data-nav="${navKey}"]`);
+        if (activeBtn) activeBtn.classList.add("active");
+
+        const titles = {
+          "all": "Featured Product, Clinical & Commercial Case Studies",
+          "0-to-1": "0-to-1 Product Launches & Commercialization Strategy",
+          "clinical": "Clinical Formulation & NPD Research",
+          "analytics": "Consumer Insights, SPSS & Power BI Analytics"
+        };
+        document.getElementById("feedHeading").textContent = titles[bucket] || titles["all"];
+        renderFeed();
+      } else if (viewName === "pricing-lab") {
+        document.getElementById("pricingLabView").classList.add("active");
+        document.querySelector('[data-nav="pricing-lab"]').classList.add("active");
+        recalcPricing();
+      } else if (viewName === "about") {
+        document.getElementById("aboutView").classList.add("active");
+        document.querySelector('[data-nav="about"]').classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function filterByChip(chip) {
+      activeChip = chip;
+      document.querySelectorAll(".chip").forEach(el => {
+        el.classList.toggle("active", el.dataset.chip === chip);
+      });
+      renderFeed();
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      activeChip = "all";
+      activeBucket = "all";
+      document.querySelectorAll(".chip").forEach(el => el.classList.toggle("active", el.dataset.chip === "all"));
+      renderFeed();
+    }
+
+    function recalcPricing() {
+      const mrp = Number(document.getElementById("mrpSlider").value);
+      const cogs = Number(document.getElementById("cogsSlider").value);
+      const channelPct = Number(document.getElementById("channelSlider").value);
+      const mkt = Number(document.getElementById("mktSlider").value);
+
+      document.getElementById("mrpVal").textContent = `₹${mrp}`;
+      document.getElementById("cogsVal").textContent = `₹${cogs}`;
+      document.getElementById("marginPctVal").textContent = `${channelPct}%`;
+      document.getElementById("mktVal").textContent = `₹${mkt.toLocaleString("en-IN")}`;
+
+      const channelCut = mrp * (channelPct / 100);
+      const netReal = mrp - channelCut;
+      const contrib = netReal - cogs;
+      const gmPct = netReal > 0 ? ((contrib / netReal) * 100) : 0;
+      const beUnits = contrib > 0 ? Math.ceil(mkt / contrib) : "N/A";
+
+      document.getElementById("netRealVal").textContent = `₹${Math.round(netReal)}`;
+      document.getElementById("contribVal").textContent = `₹${Math.round(contrib)}`;
+      document.getElementById("gmPctVal").textContent = `${gmPct.toFixed(1)}%`;
+      document.getElementById("beUnitsVal").textContent = typeof beUnits === "number" ? beUnits.toLocaleString("en-IN") : beUnits;
+
+      const cogsShare = Math.min(100, Math.max(0, (cogs / mrp) * 100));
+      const profitShare = Math.max(0, 100 - channelPct - cogsShare);
+      document.getElementById("barChannel").style.width = `${channelPct}%`;
+      document.getElementById("barCogs").style.width = `${cogsShare}%`;
+      document.getElementById("barProfit").style.width = `${profitShare}%`;
+    }
+
+    function openContactModal() {
+      document.getElementById("contactModal").classList.add("open");
+    }
+
+    function closeContactModal() {
+      document.getElementById("contactModal").classList.remove("open");
+    }
+
+    function copyText(txt, btn) {
+      navigator.clipboard.writeText(txt);
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    }
+
+    function copyCurrentCase() {
+      if (!currentCase) return;
+      const text = `${currentCase.title} — ${currentCase.summary}`;
+      navigator.clipboard.writeText(text);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", () => {
+      if (document.getElementById("watchView").classList.contains("active")) {
+        switchView("feed", activeBucket);
+      } else {
+        renderFeed();
+      }
+    });
+
+    document.getElementById("sidebarToggle").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("collapsed");
+      document.getElementById("mainContent").classList.toggle("expanded");
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+    });
+
+    renderFeed();
+    recalcPricing();
+  </script>
+</body>
+</html>
